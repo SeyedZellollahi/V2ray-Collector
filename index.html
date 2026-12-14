@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2ray-Collector — داشبورد کانفیگ‌های V2Ray</title>
+  <meta name="description" content="داشبورد جمع‌آوری و نمایش کانفیگ‌های V2Ray — ساخته‌شده توسط SeyedZellollahi" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 50:'#f0f9ff',100:'#e0f2fe',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1' } }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 999px; }
+    .glass { backdrop-filter: blur(16px); background: rgba(255,255,255,.68); }
+    .dark .glass { background: rgba(2,6,23,.68); }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -12px rgba(14,165,233,.35); }
+    .row-enter { animation: rowEnter .35s ease both; }
+    @keyframes rowEnter { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+    .scheme-badge-vless { background:#dbeafe; color:#1d4ed8; }
+    .dark .scheme-badge-vless { background:rgba(59,130,246,.15); color:#93c5fd; }
+    .scheme-badge-vmess { background:#dcfce7; color:#15803d; }
+    .dark .scheme-badge-vmess { background:rgba(34,197,94,.15); color:#86efac; }
+    .scheme-badge-trojan { background:#fce7f3; color:#be185d; }
+    .dark .scheme-badge-trojan { background:rgba(236,72,153,.15); color:#f9a8d4; }
+    .scheme-badge-ss, .scheme-badge-ssr { background:#fef3c7; color:#b45309; }
+    .dark .scheme-badge-ss, .dark .scheme-badge-ssr { background:rgba(245,158,11,.15); color:#fcd34d; }
+    .scheme-badge-hysteria2, .scheme-badge-hy2, .scheme-badge-tuic { background:#ede9fe; color:#6d28d9; }
+    .dark .scheme-badge-hysteria2, .dark .scheme-badge-hy2, .dark .scheme-badge-tuic { background:rgba(139,92,246,.15); color:#c4b5fd; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-200/60 dark:border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <img src="assets/logo.svg" alt="V2ray-Collector" class="w-10 h-10 drop-shadow" />
+          <div class="leading-tight">
+            <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-l from-sky-600 to-pink-500 bg-clip-text text-transparent">V2ray-Collector</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">داشبورد کانفیگ‌ها</p>
+          </div>
+        </a>
+        <div class="flex items-center gap-2">
+          <a href="https://github.com/SeyedZellollahi" target="_blank" rel="noopener"
+             class="hidden sm:inline-flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.5.1-3.1 0 0 .9-.3 3 1.2a10.5 10.5 0 0 1 5.5 0c2.1-1.5 3-1.2 3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+            SeyedZellollahi
+          </a>
+          <button id="themeToggle" aria-label="تغییر تم"
+                  class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition">
+            <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Stats -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass card-hover rounded-2xl p-5 border border-white/40 dark:border-slate-800/60 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">کل کانفیگ‌ها</p>
+        <p id="statTotal" class="mt-2 text-3xl font-extrabold text-brand-600 dark:text-brand-400">—</p>
+      </div>
+      <div class="glass card-hover rounded-2xl p-5 border border-white/40 dark:border-slate-800/60 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">VLESS / VMess</p>
+        <p id="statVm" class="mt-2 text-3xl font-extrabold text-emerald-500">—</p>
+      </div>
+      <div class="glass card-hover rounded-2xl p-5 border border-white/40 dark:border-slate-800/60 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Trojan / SS</p>
+        <p id="statOther" class="mt-2 text-3xl font-extrabold text-pink-500">—</p>
+      </div>
+      <div class="glass card-hover rounded-2xl p-5 border border-white/40 dark:border-slate-800/60 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">آخرین به‌روزرسانی</p>
+        <p id="statUpdated" class="mt-2 text-sm font-bold text-slate-700 dark:text-slate-200">—</p>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="glass rounded-2xl p-4 sm:p-5 border border-white/40 dark:border-slate-800/60 shadow-sm">
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <div class="flex-1 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" placeholder="جستجو بر اساس هاست، پورت، پروتکل یا لینک…"
+                   class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none text-sm" />
+          </div>
+          <select id="schemeFilter" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+            <option value="all">همه پروتکل‌ها</option>
+            <option value="vless">VLESS</option>
+            <option value="vmess">VMess</option>
+            <option value="trojan">Trojan</option>
+            <option value="ss">Shadowsocks</option>
+            <option value="hysteria2">Hysteria2</option>
+            <option value="tuic">TUIC</option>
+          </select>
+          <select id="sortMode" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+            <option value="scheme">مرتب‌سازی: پروتکل</option>
+            <option value="host">مرتب‌سازی: هاست (A→Z)</option>
+            <option value="port">مرتب‌سازی: پورت</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-2">
+            تعداد در صفحه
+            <select id="pageSize" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 text-sm">
+              <option value="20">20</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <button id="refreshBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-lg shadow-brand-600/25 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
+            به‌روزرسانی
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- List -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold">لیست کانفیگ‌ها</h2>
+        <p id="resultCount" class="text-sm text-slate-500 dark:text-slate-400">—</p>
+      </div>
+
+      <div id="loading" class="hidden glass rounded-2xl p-10 text-center border border-white/40 dark:border-slate-800/60">
+        <div class="inline-block w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin"></div>
+        <p class="mt-4 text-sm text-slate-500">در حال بارگذاری configs.json …</p>
+      </div>
+
+      <div id="emptyState" class="hidden glass rounded-2xl p-12 text-center border border-white/40 dark:border-slate-800/60">
+        <img src="assets/logo.svg" alt="" class="w-16 h-16 mx-auto opacity-60 mb-4" />
+        <p class="font-bold text-lg">کانفیگی یافت نشد</p>
+        <p class="text-sm text-slate-500 mt-1">فیلترها را تغییر بده یا بعداً دوباره سر بزن.</p>
+      </div>
+
+      <div id="configGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <nav id="pagination" class="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="صفحه‌بندی"></nav>
+    </section>
+
+    <footer class="pt-8 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <div class="flex items-center gap-3">
+          <img src="assets/logo.svg" alt="" class="w-8 h-8" />
+          <span>ساخته‌شده با ❤️ توسط
+            <a href="https://github.com/SeyedZellollahi" target="_blank" rel="noopener"
+               class="font-semibold text-brand-600 dark:text-brand-400 hover:underline">SeyedZellollahi</a>
+          </span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/SeyedZellollahi/V2ray-Collector" target="_blank" rel="noopener" class="hover:text-brand-600 dark:hover:text-brand-400 transition">مخزن GitHub</a>
+          <span class="text-slate-300 dark:text-slate-700">|</span>
+          <span>MIT License</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const DATA_URL = 'configs.json';
+    const state = { all: [], filtered: [], page: 1, pageSize: 50, search: '', scheme: 'all', sort: 'scheme', updatedAt: null };
+
+    const $ = (id) => document.getElementById(id);
+    const grid = $('configGrid');
+    const pagination = $('pagination');
+    const loading = $('loading');
+    const emptyState = $('emptyState');
+    const toast = $('toast');
+
+    // Theme
+    const root = document.documentElement;
+    const saved = localStorage.getItem('vc-theme');
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
+    updateIcons();
+    $('themeToggle').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('vc-theme', root.classList.contains('dark') ? 'dark' : 'light');
+      updateIcons();
+    });
+    function updateIcons() {
+      const d = root.classList.contains('dark');
+      $('iconSun').classList.toggle('hidden', !d);
+      $('iconMoon').classList.toggle('hidden', d);
+    }
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmtDate = (iso) => { if (!iso) return '—'; try { return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)); } catch { return iso; } };
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2200);
+    }
+
+    async function copy(text) {
+      try { await navigator.clipboard.writeText(text); showToast('لینک کپی شد ✅'); }
+      catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('کپی شد ✅'); }
+    }
+
+    async function loadData() {
+      loading.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+      grid.innerHTML = '';
+      try {
+        const r = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        state.all = Array.isArray(data.configs) ? data.configs : [];
+        state.updatedAt = data.updated_at || null;
+        updateStats(data);
+        applyFilters();
+      } catch (e) {
+        console.error(e);
+        state.all = []; grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        ['statTotal','statVm','statOther'].forEach(id => $(id).textContent = '0');
+        $('statUpdated').textContent = 'خطا';
+        showToast('خطا در بارگذاری داده‌ها');
+      } finally { loading.classList.add('hidden'); }
+    }
+
+    function updateStats(data) {
+      const total = state.all.length;
+      const vm = state.all.filter(c => c.scheme === 'vless' || c.scheme === 'vmess').length;
+      const other = state.all.filter(c => ['trojan','ss','ssr'].includes(c.scheme)).length;
+      $('statTotal').textContent = total.toLocaleString('fa-IR');
+      $('statVm').textContent = vm.toLocaleString('fa-IR');
+      $('statOther').textContent = other.toLocaleString('fa-IR');
+      $('statUpdated').textContent = fmtDate(state.updatedAt);
+    }
+
+    function applyFilters() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.all.slice();
+      if (state.scheme !== 'all') list = list.filter(c => c.scheme === state.scheme);
+      if (q) list = list.filter(c =>
+        (c.host || '').toLowerCase().includes(q) ||
+        String(c.port || '').includes(q) ||
+        (c.scheme || '').toLowerCase().includes(q) ||
+        (c.link || '').toLowerCase().includes(q)
+      );
+      if (state.sort === 'scheme') list.sort((a,b) => (a.scheme||'').localeCompare(b.scheme||'') || (a.host||'').localeCompare(b.host||''));
+      else if (state.sort === 'host') list.sort((a,b) => (a.host||'').localeCompare(b.host||''));
+      else if (state.sort === 'port') list.sort((a,b) => (a.port||0) - (b.port||0));
+      state.filtered = list;
+      state.page = 1;
+      render();
+    }
+
+    const totalPages = () => Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
+
+    function render() {
+      const total = state.filtered.length;
+      $('resultCount').textContent = `${total.toLocaleString('fa-IR')} کانفیگ`;
+      if (total === 0) { grid.innerHTML = ''; emptyState.classList.remove('hidden'); pagination.innerHTML = ''; return; }
+      emptyState.classList.add('hidden');
+      const start = (state.page - 1) * state.pageSize;
+      const items = state.filtered.slice(start, start + state.pageSize);
+
+      grid.innerHTML = items.map((c, i) => {
+        const badgeClass = `scheme-badge-${esc(c.scheme)}`;
+        return `
+          <article class="row-enter glass card-hover rounded-2xl p-5 border border-white/40 dark:border-slate-800/60 shadow-sm" style="animation-delay:${i*20}ms">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${esc(c.scheme.toUpperCase())}</span>
+                <h3 class="mt-2 font-mono text-sm font-bold break-all">${esc(c.host || '—')}:${esc(c.port || '—')}</h3>
+              </div>
+              <div class="text-left shrink-0">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Security</p>
+                <p class="text-sm font-extrabold text-slate-700 dark:text-slate-200">${esc(c.security || 'none')}</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-1">Link</p>
+              <code class="block text-[11px] font-mono bg-slate-100 dark:bg-slate-900/70 rounded-lg px-2.5 py-1.5 break-all text-slate-600 dark:text-slate-300 max-h-20 overflow-auto">${esc(c.link)}</code>
+            </div>
+            <div class="mt-4">
+              <button data-copy="${esc(c.link)}" class="copy-btn w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                کپی کانفیگ
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const pages = totalPages();
+      if (pages <= 1) { pagination.innerHTML = ''; return; }
+      const btn = (label, page, disabled=false, active=false) => {
+        const el = document.createElement('button');
+        el.textContent = label; el.disabled = disabled;
+        el.className = ['min-w-[2.5rem] h-10 px-3 rounded-xl text-sm font-bold transition border',
+          active ? 'bg-brand-600 text-white border-brand-600 shadow-lg shadow-brand-600/25'
+                 : 'bg-white/70 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800',
+          disabled ? 'opacity-40 cursor-not-allowed' : ''].join(' ');
+        if (!disabled && !active) el.addEventListener('click', () => { state.page = page; render(); scrollTo({ top: grid.offsetTop - 100, behavior: 'smooth' }); });
+        return el;
+      };
+      pagination.innerHTML = '';
+      pagination.appendChild(btn('«', Math.max(1, state.page - 1), state.page === 1));
+      const win = 5;
+      let s = Math.max(1, state.page - Math.floor(win/2));
+      let e = Math.min(pages, s + win - 1);
+      if (e - s + 1 < win) s = Math.max(1, e - win + 1);
+      if (s > 1) { pagination.appendChild(btn('1', 1, false, state.page===1)); if (s>2) { const d=document.createElement('span'); d.textContent='…'; d.className='px-1 text-slate-400'; pagination.appendChild(d); } }
+      for (let p=s; p<=e; p++) pagination.appendChild(btn(String(p), p, false, p===state.page));
+      if (e < pages) { if (e < pages-1) { const d=document.createElement('span'); d.textContent='…'; d.className='px-1 text-slate-400'; pagination.appendChild(d); } pagination.appendChild(btn(String(pages), pages, false, state.page===pages)); }
+      pagination.appendChild(btn('»', Math.min(pages, state.page + 1), state.page === pages));
+    }
+
+    let st;
+    $('searchInput').addEventListener('input', e => { clearTimeout(st); st = setTimeout(() => { state.search = e.target.value; applyFilters(); }, 200); });
+    $('schemeFilter').addEventListener('change', e => { state.scheme = e.target.value; applyFilters(); });
+    $('sortMode').addEventListener('change', e => { state.sort = e.target.value; applyFilters(); });
+    $('pageSize').addEventListener('change', e => { state.pageSize = parseInt(e.target.value, 10) || 50; state.page = 1; render(); });
+    $('refreshBtn').addEventListener('click', loadData);
+
+    loadData();
+  })();
+  </script>
+</body>
+</html>
