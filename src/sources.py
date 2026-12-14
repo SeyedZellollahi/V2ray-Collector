@@ -5,23 +5,25 @@ import base64
 import re
 
 import aiohttp
-from bs4 import BeautifulSoup
 
 from .models import SUPPORTED_SCHEMES
 
 
-LINK_RE = re.compile(r"(?:" + "|".join(re.escape(s) for s in SUPPORTED_SCHEMES) + r")[^\s\"'<>]+")
+LINK_RE = re.compile(
+    r"(?:" + "|".join(re.escape(s) for s in SUPPORTED_SCHEMES) + r")[^\s\"'<>]+"
+)
+
+# الگوی استخراج href از HTML خام (برای کانال‌های تلگرام)
+HREF_RE = re.compile(r'href="([^"]+)"', re.IGNORECASE)
 
 
 def _maybe_base64_decode(text: str) -> str:
-    """If text looks like base64-encoded subscription, decode it. Otherwise return as-is."""
+    """اگر متن شبیه اشتراک Base64 بود، دیکد کن؛ در غیر این صورت همان را برگردان."""
     stripped = text.strip()
     if not stripped:
         return text
-    # If it already contains a share scheme, treat as plain.
     if any(s in stripped for s in SUPPORTED_SCHEMES):
         return text
-    # Try base64 decode
     try:
         padded = stripped + "=" * (-len(stripped) % 4)
         decoded = base64.b64decode(padded).decode("utf-8", errors="ignore")
@@ -33,6 +35,7 @@ def _maybe_base64_decode(text: str) -> str:
 
 
 def extract_links(text: str) -> list[str]:
+    """استخراج لینک‌های کانفیگ از یک متن (با پشتیبانی خودکار از Base64)."""
     decoded = _maybe_base64_decode(text)
     return [m.group(0).strip().rstrip(".,;)") for m in LINK_RE.finditer(decoded)]
 
@@ -71,6 +74,7 @@ async def fetch_subscription(
 async def fetch_telegram_channel(
     session: aiohttp.ClientSession, channel: str, user_agent: str
 ) -> list[str]:
+    """جمع‌آوری لینک‌ها از صفحه‌ی پیش‌نمایش عمومی کانال (t.me/s/<channel>)."""
     url = f"https://t.me/s/{channel.lstrip('@')}"
     html = await _get(session, url, user_agent)
     if not html:
@@ -78,19 +82,28 @@ async def fetch_telegram_channel(
         return []
 
     links: list[str] = []
-    soup = BeautifulSoup(html, "html.parser")
-    for a in soup.find_all("a", href=True):
-        href = a["href"]
+
+    # ۱) لینک‌های داخل href
+    for m in HREF_RE.finditer(html):
+        href = m.group(1)
+        # تلگرام گاهی href را HTML-encode می‌کند
+        href = (
+            href.replace("&amp;", "&")
+            .replace("&#39;", "'")
+            .replace("&quot;", '"')
+        )
         if any(href.startswith(s) for s in SUPPORTED_SCHEMES):
             links.append(href.strip())
 
-    # Also scan raw text in case links are inside message bodies
+    # ۲) لینک‌های خام داخل متن پیام‌ها
     links.extend(extract_links(html))
-    # Deduplicate within this channel
-    seen = set()
-    unique_links = []
+
+    # حذف تکراری‌های داخل همین کانال با حفظ ترتیب
+    seen: set[str] = set()
+    unique_links: list[str] = []
     for l in links:
-        if l not in seen:
+        l = l.strip().rstrip(".,;)")
+        if l and l not in seen:
             seen.add(l)
             unique_links.append(l)
 
@@ -99,6 +112,7 @@ async def fetch_telegram_channel(
 
 
 async def collect_all(config: dict) -> list[str]:
+    """اجرای همه‌ی منابع به‌صورت موازی و بازگرداندن لیست لینک‌های خام."""
     settings = config.get("settings", {})
     user_agent = settings.get("user_agent", "V2rayCollector/1.0")
     connector = aiohttp.TCPConnector(limit=25, ssl=False)
