@@ -9,13 +9,11 @@ settings:
   tcp_check_concurrency: 60
   max_age_hours: 12
   user_agent: "Mozilla/5.0 (compatible; V2rayCollector/1.0; +https://github.com/SeyedZellollahi)"
-
-# منابع اشتراک (هر خط یک URL خام یا لینک ساب)
-# می‌توانی آزادانه اضافه/حذف کنی. منابع معتبر و فعال را دوره‌ای بررسی کن.
 subscription_sources:
   # --- منابع خام معروف و پرتکرار ---
-  - https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt
+  - https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt
   - https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt
+  - https://raw.githubusercontent.com/mhcfpTopic/config/refs/heads/main/xray_final.txt#Mahsa_Topic
   - https://raw.githubusercontent.com/mehdirzfx/v2ray-sub/main/mixed.txt
   - https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub2.txt
   - https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/nodev2ray.txt
@@ -23,10 +21,11 @@ subscription_sources:
   - https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/main/sub.txt
   - https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt
   - https://raw.githubusercontent.com/lza6/free-VPN/main/v2ray
+  - https://v2freehub-sub.v2freehub.workers.dev
   # --- تلگرام (از طریق t.me/s/CHANNEL) ---
 telegram_channels:
   - V2ray_Alpha
-  - v2ray_configs
+  - FreakConfig
   - FreeV2rayConfig
   # --- منابع JSON (اختیاری) ---
 web_sources:
