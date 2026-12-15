@@ -1,1 +1,1 @@
-hy2://FuxeHy2_2026Pass@oracle.fuxe-source.top:443?sni=oracle.fuxe-source.top#JP
+hy2://FuxeHy2_2026Pass@38.207.136.9:443/?insecure=1&security=tls&sni=jp.fuxe-source.top#Hong
