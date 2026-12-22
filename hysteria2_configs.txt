@@ -22,8 +22,8 @@ hysteria2://lcukeQcjj91y5esgo4RzHjczY4Dv4UJy@66.42.62.253:443?insecure=1&obfs=sa
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?sni=app.streamru30.net#%F0%9F%87%B8%F0%9F%87%ACSG_91%7C500KB%2Fs%7CA001-260618%20%5Bc4be878f670a%5D
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&security=tls&sni=app.streamru30.net#Singapore
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=www.broadcom.com#United
-hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=vk.com#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=66.94.121.46#United
+hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=vk.com#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls#United
 hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@dc1.evilnet.lat:443?sni=127.0.0.1#%F0%9F%87%B3%F0%9F%87%B1NL_62%7C542KB%2Fs%7CK001-260618%20%5B57a746ddefe1%5D
 hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@dc1.evilnet.lat:443?sni=dc1.evilnet.lat#%F0%9F%87%B3%F0%9F%87%B1NL_137%7C452KB%2Fs%7CA001-260618%20%5B6259eaa1715c%5D
