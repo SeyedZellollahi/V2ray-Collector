@@ -1,1 +1,1 @@
-hy2://FuxeHy2_2026Pass@38.207.136.9:443/?insecure=1&security=tls&sni=jp.fuxe-source.top#Hong
+hy2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&security=tls&sni=app.streamru30.net#Singapore
