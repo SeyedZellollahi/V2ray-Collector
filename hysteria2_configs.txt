@@ -4,8 +4,8 @@ hysteria2://a1af96a453698e684a4837a5112cb1b2@129.153.220.80:443?insecure=1&secur
 hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?insecure=1&security=tls&sni=docs.blog-forme.ru#Netherlands
 hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&security=tls&sni=www.microsoft.com#France
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?insecure=0&security=tls&sni=app.streamru30.net#Singapore
-hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=vk.com#United
+hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=www.broadcom.com#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=66.94.121.46#United
 hysteria2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?insecure=1&security=tls&sni=8.209.247.109#Japan
