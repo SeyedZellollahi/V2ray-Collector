@@ -1,5 +1,3 @@
-hysteria2://2621ab20b7e37eedec887eb440063566@129.146.93.145:443?insecure=1&sni=www.bing.com#%F0%9F%87%BA%F0%9F%87%B8US_404%7C2.6MB%2Fs%7CA004-260618%20%5Ba4120bc20477%5D
-hysteria2://2621ab20b7e37eedec887eb440063566@129.146.93.145:443?insecure=1&security=tls&sni=www.bing.com#United
 hysteria2://7afc60e328294e377a62701d4678e4d0@129.153.202.120:443?insecure=1&sni=www.bing.com#%F0%9F%87%BA%F0%9F%87%B8US_303%7C2.3MB%2Fs%7CA004-260618%20%5B8de2e7e17e56%5D
 hysteria2://7afc60e328294e377a62701d4678e4d0@129.153.202.120:443?insecure=1&security=tls&sni=www.bing.com#United
 hysteria2://a1af96a453698e684a4837a5112cb1b2@129.153.220.80:443?insecure=1&sni=www.bing.com#%F0%9F%87%BA%F0%9F%87%B8US_640%7C2.6MB%2Fs%7CM003-260806%20%5B0d36b5aec7f4%5D
@@ -14,8 +12,8 @@ hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&security=tls&sni=www
 hysteria2://lcukeQcjj91y5esgo4RzHjczY4Dv4UJy@66.42.62.253:443?insecure=1&obfs=salamander&obfs-password=DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY&sni=www.cloudflare.com#%F0%9F%87%B8%F0%9F%87%ACSG_9%7C548KB%2Fs%7CA001-260618%20%5Baea28355e6c2%5D
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?sni=app.streamru30.net#%F0%9F%87%B8%F0%9F%87%ACSG_12%7C520KB%2Fs%7CA001-260618%20%5Bc4be878f670a%5D
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?insecure=0&security=tls&sni=app.streamru30.net#Singapore
-hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=vk.com#United
+hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=www.broadcom.com#United
 hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&security=tls&sni=66.94.121.46#United
 hysteria2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?insecure=1&security=tls&sni=8.209.247.109#Japan
