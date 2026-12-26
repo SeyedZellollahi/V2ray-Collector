@@ -1,1 +1,2 @@
-hy2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&security=tls&sni=app.streamru30.net#Singapore
+hy2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?security=tls&sni=docs.blog-forme.ru#@v2FreeHub
+hy2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?security=tls&sni=app.streamru30.net#@v2FreeHub
