@@ -13,3 +13,4 @@ hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&security=tls&sni=ww
 hysteria2://lcukeQcjj91y5esgo4RzHjczY4Dv4UJy@66.42.62.253:443?insecure=1&obfs=salamander&obfs-password=DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY&sni=www.cloudflare.com#%F0%9F%87%B8%F0%9F%87%ACSG_9%7C553KB%2Fs%7CA001-260618%20%5Baea28355e6c2%5D
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?sni=app.streamru30.net#%F0%9F%87%B8%F0%9F%87%ACSG_8%7C519KB%2Fs%7CA001-260618%20%5Bc4be878f670a%5D
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?security=tls&sni=app.streamru30.net#@v2FreeHub
+hysteria2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?insecure=1&sni=bing.com#%F0%9F%87%AF%F0%9F%87%B5JP_91%7C747KB%2Fs%7CM003-260806%20%5Bb70bcdb1de3d%5D
