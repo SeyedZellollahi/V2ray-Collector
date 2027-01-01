@@ -10,6 +10,7 @@ hysteria2://eb2c21bf-ac84-442e-8869-c0f208ef9a4c@135.126.18.11:8443?sni=fr.stati
 hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?insecure=1&sni=maps.google.com#%F0%9F%87%B3%F0%9F%87%B1NL_129%7C541KB%2Fs%7CA004-260618%20%5B37334f5defa1%5D
 hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?sni=docs.blog-forme.ru#%F0%9F%87%B3%F0%9F%87%B1NL_14%7C623KB%2Fs%7CM003-260806%20%5B374069c4ea6a%5D
 hysteria2://633bc3be486b646190661ac2387c150a@152.67.115.203:443?insecure=1&obfs=salamander&obfs-password=850a3fb1cd33a28f12d837578ae1a2e7&sni=www.bing.com#%F0%9F%87%A6%F0%9F%87%BAAU_2%7C558KB%2Fs%7CM003-260806%20%5B3c9bb73cc32c%5D
+hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@212.34.137.105:443?sni=shorts.blog-forme.ru#%F0%9F%87%B3%F0%9F%87%B1NL_134%7C574KB%2Fs%7CM003-260806%20%5Bfd57f49816e3%5D
 hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com#%F0%9F%87%AB%F0%9F%87%B7FR_25%7C610KB%2Fs%7CM003-260806%20%5Baa8c93cc87e1%5D
 hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&security=tls&sni=www.microsoft.com#@v2FreeHub
 hysteria2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?insecure=1&sni=bing.com#%F0%9F%87%AF%F0%9F%87%B5JP_91%7C747KB%2Fs%7CM003-260806%20%5Bb70bcdb1de3d%5D
